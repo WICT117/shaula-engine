@@ -38,10 +38,9 @@ Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× 
 - **Déport GPU PC par USB :** détection automatique d'un GPU disponible sur un PC via une application compagnon lorsque le téléphone est branché, avec accord utilisateur.
 - **Stabilisation, documentation & ouverture :** calibration thermique/performances et publication du code pour la **`v1.0`**.
 
-## Retours & candidatures testeurs
+## Retours & discussions
 
 - **Proposer une idée ou faire un retour :** ouvre une demande dans l'onglet [**Issues**](https://github.com/WICT117/shaula-engine/issues/new/choose) (*Retour ou suggestion*).
-- **Postuler comme testeur :** utilise le formulaire [*Demande d'accès testeur*](https://github.com/WICT117/shaula-engine/issues/new/choose) (accès au dépôt privé accordé au cas par cas).
 - **Discuter du projet :** rejoins l'onglet [**Discussions**](https://github.com/WICT117/shaula-engine/discussions).
 - **Système associé :** [WICT117/opera-o-os](https://github.com/WICT117/opera-o-os).
 
