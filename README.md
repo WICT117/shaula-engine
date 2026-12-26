@@ -11,31 +11,34 @@
 
 - **100 % C pur, zéro dépendance lourde :** binaire natif compilé avec `-O3 -mcpu=cortex-a53` (zéro warning), pensé de bout en bout pour les appareils `aarch64` modestes.
 - **Optimisation ARM NEON & bande passante mémoire :** pool de threads persistant avec ordonnancement dynamique atomique par tuiles de 32 lignes, profils auto-adaptatifs selon les cœurs, la RAM, la température et l'alimentation.
-- **Inférence 100 % hors-ligne :** chargement rapide par `mmap` et génération locale directe dans l'interface tactile d'Opera-O OS.
+- **Inférence hybride local / GPU USB :** 100 % autonome hors-ligne sur smartphone, avec déport transparent vers un GPU NVIDIA CUDA sur PC en USB lorsque disponible.
 
-## État actuel (`v0.3` — Briques 1 à 3 opérationnelles)
+## État actuel (`v0.3` — Briques 1 à 3 & Pont GPU opérationnels)
 
-Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go LPDDR4X)** sous **Opera-O OS `v0.3.2`** (Gentoo Linux natif) :
+Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go LPDDR4X)** sous **Opera-O OS `v0.3.3`** (Gentoo Linux natif) :
 
 - **Architecture du moteur (`v0.3`) :**
   - **Pool de threads persistant** + ordonnancement dynamique atomique (tuiles de 32 lignes), calé sur **6 threads dynamiques** en mode TURBO (optimal sur LPDDR4X `3 200 MHz` OPP 0).
-  - **Kernels ARMv8.0-A NEON** `Q4_0 × Q8_0` (format GGUF 18 octets/bloc, identique bit à bit à la référence scalaire, 65 536 valeurs `fp16` vérifiées à 0 erreur) et `Q8_0 × Q8_0`.
+  - **Kernels ARMv8.0-A NEON :** `Q4_0 × Q8_0` (format GGUF 18 octets/bloc, identique bit à bit à la référence scalaire, 65 536 valeurs `fp16` vérifiées à 0 erreur), `Q8_0 × Q8_0`, et **support natif du format `Q6_K`** (`output.weight` sur `Qwen2.5-1.5B Q4_0`).
   - **Lecteur GGUF v2/v3** par `mmap` + `madvise`.
   - **Tokenizer GPT-2 byte-level BPE** avec round-trip UTF-8 français accentué vérifié à l'octet près.
-  - **Transformer `qwen2` / `llama` complet** : RMSNorm, RoPE, GQA + KV-cache, SwiGLU et sampling.
+  - **Transformer `qwen2` / `llama` complet :** RMSNorm, RoPE, GQA + KV-cache, SwiGLU et sampling.
+  - **Bascule de modèle à chaud & persistance :** changement de modèle à la volée sur le socket Unix (`0,08 – 0,16 s`) et mémorisation automatique du modèle actif au redémarrage.
+- **Module `gpu_bridge.c/h` (offload GPU USB CUDA) :**
+  - Déport transparent de l'inférence vers un pont GPU USB CUDA lorsqu'un PC hôte est branché (`8B GPU` à **`31,7 tok/s`**, `12B GPU` à **`11,6 tok/s`**).
+  - Gestion stricte de la mémoire vidéo : un seul modèle chargé en VRAM à la fois.
+  - **Repli automatique en local (`< 4 s`)** dès que le câble USB ou le pont est débranché.
 - **Micro-benchmark `shaula-engine --bench` (6 threads dynamiques) :**
   - **NEON `Q8_0` :** **`4,11 Go/s` (`7,3 GFLOPS`)**
   - **NEON `Q4_0` :** **`3,03 Go/s` (`10,7 GFLOPS`)**
-- **Inférence réelle 100 % hors-ligne dans le `CHAT` tactile de Shaula :**
-  - Modèle testé : `Qwen2.5-0.5B-Instruct` (`Q4_0`, `408,9 Mo`), chargé en **`0,08 s`** au démarrage du démon.
+- **Inférence locale 100 % hors-ligne sur Galaxy A12 :**
+  - Modèle `Qwen2.5-0.5B-Instruct` (`Q4_0`, `408,9 Mo`), chargé en **`0,08 s`** au démarrage du démon.
   - Vitesse mesurée en français : **`9,5 – 11,8 tok/s`** en prefill et **`7,6 – 8,9 tok/s`** en génération.
-  - Empreinte mémoire : **`357 Mo` de RAM** (`3,43 Go` disponibles, `0 Mo` de swap).
-  - Thermique & énergie : pic CPU **`61,1 °C`** sur rafale bench + 3 générations enchaînées ; batterie à **`26,0 °C`** en mode bypass (`0 mA`).
+  - Empreinte mémoire : **`357 Mo` de RAM** (`3,43 Go` disponibles, `0 Mo` de swap) ; pic CPU **`61,1 °C`** sur rafale bench + 3 générations, batterie à **`26,0 °C`** en mode bypass (`0 mA`).
 
 ## Feuille de route jusqu'à la `v1.0`
 
-- **Montée en gamme & optimisations :** support de modèles plus grands, gestion optimisée du contexte long et nouveaux kernels quantifiés.
-- **Déport GPU PC par USB :** détection automatique d'un GPU disponible sur un PC via une application compagnon lorsque le téléphone est branché, avec accord utilisateur.
+- **Montée en gamme & optimisations :** nouveaux kernels quantifiés, gestion optimisée du contexte long et support de modèles additionnels.
 - **Stabilisation, documentation & ouverture :** calibration thermique/performances et publication du code pour la **`v1.0`**.
 
 ## Retours & discussions
