@@ -1,0 +1,24 @@
+name: Retour ou suggestion
+description: Partager une idée, une question ou un retour sur shaula-engine
+title: "[Retour] "
+labels: ["retour"]
+body:
+  - type: dropdown
+    id: categorie
+    attributes:
+      label: Sujet
+      options:
+        - Performances et noyaux ARM NEON
+        - Matériel & compatibilité
+        - Modèles, quantification et génération de texte
+        - Profils auto-adaptatifs / thermique / alimentation
+        - Autre suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Ton retour ou ta suggestion
+      description: Décris ton idée ou ta remarque aussi clairement que possible.
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions shaula-engine
+    url: https://github.com/WICT117/shaula-engine/discussions
+    about: Poser une question générale ou échanger autour du moteur
