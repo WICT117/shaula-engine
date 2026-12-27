@@ -36,6 +36,8 @@ Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× 
   - Vitesse mesurée en français : **`9,5 – 11,8 tok/s`** en prefill et **`7,6 – 8,9 tok/s`** en génération.
   - Empreinte mémoire : **`357 Mo` de RAM** (`3,43 Go` disponibles, `0 Mo` de swap) ; pic CPU **`61,1 °C`** sur rafale bench + 3 générations, batterie à **`26,0 °C`** en mode bypass (`0 mA`).
 
+> Consulter l'historique complet des étapes du moteur : [**CHANGELOG.md**](CHANGELOG.md)
+
 ## Feuille de route jusqu'à la `v1.0`
 
 - **Montée en gamme & optimisations :** nouveaux kernels quantifiés, gestion optimisée du contexte long et support de modèles additionnels.
