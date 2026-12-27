@@ -4,6 +4,13 @@ Toutes les étapes publiques de la vitrine **shaula-engine** sont conservées ic
 
 ---
 
+## `v0.3.1` (Délai de génération étendu à 120 s) — 27 décembre 2026
+
+- **Délai maximal de génération porté de `35 s` à `120 s`** (`max_seconds` dans `main.c`), pour laisser aboutir les réponses plus longues sans coupure prématurée.
+- Binaire recompilé en cross-compilation pour le Samsung Galaxy A12 (`aarch64`, `-O3 -mcpu=cortex-a53`) et déployé sur Opera-O OS `v0.4.0`.
+
+---
+
 ## `v0.3` (Pont GPU USB CUDA, `Q6_K` & bascule à chaud) — 26 décembre 2026
 
 - **Support natif du format `Q6_K`** (`output.weight` sur `Qwen2.5-1.5B Q4_0`).

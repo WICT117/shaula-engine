@@ -2,7 +2,7 @@
 
 **Moteur d'inférence IA local 100 % C pur (sans `llama.cpp`) avec noyaux ARMv8.0-A NEON**, conçu pour [Opera-O OS](https://github.com/WICT117/opera-o-os) et les smartphones ARM64 recyclés sous Linux natif.
 
-> **Statut : En développement privé (`v0.3`)**  
+> **Statut : En développement privé (`v0.3.1`)**  
 > Ce dépôt sert uniquement de page vitrine, d'espace de retours et de suivi d'avancement. Aucun code source, binaire ni téléchargement n'est publié pour le moment — l'ouverture publique est réservée à la **`v1.0`**.
 
 ---
@@ -13,9 +13,9 @@
 - **Optimisation ARM NEON & bande passante mémoire :** pool de threads persistant avec ordonnancement dynamique atomique par tuiles de 32 lignes, profils auto-adaptatifs selon les cœurs, la RAM, la température et l'alimentation.
 - **Inférence hybride local / GPU USB :** 100 % autonome hors-ligne sur smartphone, avec déport transparent vers un GPU NVIDIA CUDA sur PC en USB lorsque disponible.
 
-## État actuel (`v0.3` — Briques 1 à 3 & Pont GPU opérationnels)
+## État actuel (`v0.3.1` — Briques 1 à 3, Pont GPU & délai de génération étendu)
 
-Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go LPDDR4X)** sous **Opera-O OS `v0.3.3`** (Gentoo Linux natif) :
+Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× Cortex-A53 `aarch64`, 4 Go LPDDR4X)** sous **Opera-O OS `v0.4.0`** (Gentoo Linux natif) :
 
 - **Architecture du moteur (`v0.3`) :**
   - **Pool de threads persistant** + ordonnancement dynamique atomique (tuiles de 32 lignes), calé sur **6 threads dynamiques** en mode TURBO (optimal sur LPDDR4X `3 200 MHz` OPP 0).
@@ -35,6 +35,11 @@ Testé sur **Samsung Galaxy A12 (`SM-A125F`, MediaTek Helio P35 / `mt6765`, 8× 
   - Modèle `Qwen2.5-0.5B-Instruct` (`Q4_0`, `408,9 Mo`), chargé en **`0,08 s`** au démarrage du démon.
   - Vitesse mesurée en français : **`9,5 – 11,8 tok/s`** en prefill et **`7,6 – 8,9 tok/s`** en génération.
   - Empreinte mémoire : **`357 Mo` de RAM** (`3,43 Go` disponibles, `0 Mo` de swap) ; pic CPU **`61,1 °C`** sur rafale bench + 3 générations, batterie à **`26,0 °C`** en mode bypass (`0 mA`).
+
+## Nouveautés de la `v0.3.1` (27 décembre 2026)
+
+- **Délai maximal de génération porté de `35 s` à `120 s`** (`max_seconds` dans `main.c`) : les réponses plus longues, notamment avec les modèles les plus lourds ou lors des messages spontanés, ne sont plus coupées prématurément.
+- Binaire recompilé en cross-compilation pour le Samsung Galaxy A12 (`aarch64`, `-O3 -mcpu=cortex-a53`) et déployé sur Opera-O OS `v0.4.0`, dont l'interface attend désormais la réponse jusqu'à `120 s`.
 
 > Consulter l'historique complet des étapes du moteur : [**CHANGELOG.md**](CHANGELOG.md)
 
