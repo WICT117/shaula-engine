@@ -4,6 +4,15 @@ Toutes les étapes publiques de la vitrine **shaula-engine** sont conservées ic
 
 ---
 
+## `v0.3.2` (Calcul hybride CPU NEON + GPU PowerVR Vulkan) — 28 décembre 2026
+
+- **Caractérisation matérielle du GPU PowerVR Rogue GE8320 (`680 MHz`) via Vulkan `1.1.131` Compute :** plafond ALU mesuré à **`35,3 GFLOPS` en FP32** (`81 %` du pic théorique de `43,5 GFLOPS`), contre **`8,3 – 10,1 GFLOPS` en FP16** (`3,5×` plus lent sur ce pilote PowerVR) → choix du chemin **FP32** sur le GPU.
+- **Shaders GEMM Vulkan FP32 optimisés :** noyau FP32 tuilé en registres `4×4` + mémoire partagée `32×32`, à **`5,05 GFLOPS`** (`53,15 ms`) en `512×512` et **`4,91 GFLOPS`** (`437,04 ms`) en `1024×1024` (**`2,4×`** plus rapide que le shader naïf initial à `~2,1 GFLOPS`).
+- **Optimisation CPU ARM64 NEON 8 threads :** GEMM NEON bloqué en registres `4×8` avec repacking de la matrice B, à **`14,66 GFLOPS`** (`18,32 ms`) en `512×512` et **`17,45 – 21,00 GFLOPS`** (`102,3 – 123,1 ms`) en `1024×1024`.
+- **Exécution hybride simultanée CPU NEON + GPU PowerVR Vulkan (`1024×1024`) :** découpage simultané (`192` lignes GPU FP32 + `832` lignes CPU NEON) en **`92,94 ms`**, soit **`23,11 GFLOPS`** (erreur max `3,6e-4`), un gain réel de **`+10 %` à `+30 %`** par rapport au CPU seul avec un recouvrement propre.
+
+---
+
 ## `v0.3.1` (Délai de génération étendu à 120 s) — 27 décembre 2026
 
 - **Délai maximal de génération porté de `35 s` à `120 s`** (`max_seconds` dans `main.c`), pour laisser aboutir les réponses plus longues sans coupure prématurée.
